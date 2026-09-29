@@ -1,27 +1,29 @@
 # Human mode
 
-*For: accounts you want to look like a real player - usually your main.*
+Human mode is for an account you want to look like a real player, which usually means your main. Turn it on per
+account with the *Human mode* switch, or `set myaccount LegitMode true`.
 
-Turn it on per account: *Human mode*, or `set myaccount LegitMode true`. Then the account:
+The account then plays one game at a time, in sittings of believable length, with a main game and a few side games.
+Weekdays and weekends look different, and now and then it takes a day off. It takes short breaks and meal breaks,
+sometimes showing Away or offline while it's gone, and at night it goes to bed. With *Bank hours overnight* on (it is
+by default), it goes invisible while asleep and keeps idling the games in *Games to idle overnight*, so hours still
+count while friends see it offline.
 
-- plays **one game at a time**, in sittings of believable length, with a main game and a few side games
-- has **different weekdays and weekends**, and now and then a **day off**
-- takes **short breaks and meal breaks**, sometimes showing Away or offline
-- **settles in** after signing in before starting a game. No game starts until at least 3 minutes after sign-in and
-  several checks that you aren't playing on the account yourself - no setting shortens that.
-- **goes to bed** at night, and can bank hours invisibly overnight (*Bank hours overnight* with *Games to idle
-  overnight*)
-- **answers like a person** - trades, gifts and friend requests each wait their own time, and while it sleeps they
-  wait for morning (*Only react while awake*, on)
-- does behind-the-scenes things (badges, free games, booster packs, selling) at any hour, but not the moment it
-  signs in
-- when you stop it, **finishes up for a few seconds** instead of vanishing mid-game
+It doesn't start a game the moment it signs in. It settles in first, and no game starts until at least 3 minutes
+after sign-in and several checks that you aren't already playing on the account yourself. No setting shortens that.
 
-**What it switches off on that account:** games to idle, the custom game name, keep-name-while-farming, farm in
-sittings, hours a day to farm, farm while appearing offline, and log out when finished. They're hidden while human
-mode is on and come back when you turn it off.
+Anything other people can see gets a person's sort of delay. Trades, gifts and friend requests each wait their own
+time, and while it's asleep they wait for morning (*Only react while awake*, on). Behind-the-scenes jobs like
+badges, free games, booster packs and selling run at any hour, just not the moment it signs in. And when you stop
+the account, it finishes up for a few seconds instead of vanishing mid-game.
 
-**Setting it up.** The main settings are in front; the fine detail is behind Show advanced.
+Some settings make no sense on a believable account, so human mode switches them off and hides them: games to idle,
+the custom game name, keep-name-while-farming, farm in sittings, hours a day to farm, farm while appearing offline,
+and log out when finished. They come back unchanged when you turn human mode off.
+
+## Setting it up
+
+The main settings are up front and the fine detail is behind Show advanced. From the console:
 
 ```
 set myaccount GameWeights "730:70, 440:20, 550:10"   # games and their share - the first is the main game
@@ -32,9 +34,9 @@ set myaccount BedHour 2                              # goes to bed around 2am
 ```
 
 Some days go on the main game alone (*Days on the main game only*, 25%), so side games show up in bursts. That
-lowers their weekly share - the dashboard and `human` show the real weekly figure next to the one you set.
+lowers their weekly share, and the dashboard and `human` show the real weekly figure next to the one you set.
 
-**Checking on it.**
+To see what it's up to:
 
 ```
 human myaccount          # what it's doing today and what it played
@@ -43,35 +45,42 @@ human myaccount reroll   # throw today's plan away and roll a new one from the c
 wake myaccount           # wake it up and start its day now (bedtime stays the same)
 ```
 
-A day is planned once, when it wakes, so changes to its hours or main game show from tomorrow - or straight away
-with `reroll`.
+A day is planned once, when it wakes, so a change to its hours or main game shows up tomorrow. `reroll` applies it
+straight away.
 
-**Hour targets** (*Hour targets*, Show advanced). Get a game to a number of hours, optionally by a date:
-`730:100@2026-12-01, 440:50` means Counter-Strike 2 to 100 hours by 1 December, TF2 to 50 whenever. Cards still
-come first; after that sittings lean toward games that are behind. `hours myaccount` shows progress and the daily
-pace a date needs.
+*Hour targets* (Show advanced) get a game to a number of hours, optionally by a date. `730:100@2026-12-01, 440:50`
+means Counter-Strike 2 to 100 hours by 1 December, and TF2 to 50 whenever. Cards still come first; after that,
+sittings lean toward the games that are behind. `hours myaccount` shows progress and the daily pace a date needs.
 
-**selfcheck.** `selfcheck myaccount` gives a human-mode account a score out of 100 for how real it looks from
-outside - hours on the profile, games at once, a made-up game name, no daily rhythm, rep4rep comments - and names
-the setting that fixes each problem. Without a name it checks every human-mode account.
+`selfcheck myaccount` scores a human-mode account out of 100 for how real it looks from outside. It looks at hours
+on the profile, games at once, a made-up game name, no daily rhythm and rep4rep comments, and names the setting
+that fixes each problem. Without an account name it checks every human-mode account.
 
-**grind overrides it.** `grind myaccount 730 3` puts the account on one game for 3 hours, then back to normal. On a
-human-mode account it eases in. With *Earn achievements over time* on, a grind earns achievements at the grind
-spacing (*While grinding, one achievement every*, 12-24 minutes).
+`grind myaccount 730 3` overrides human mode: the account goes on one game for 3 hours, then back to its normal day.
+Those are 3 hours of actual play. If the account has only just signed in and is still settling in, the grind waits
+for that and its end moves back to match, so the warm-up doesn't come out of the 3 hours. With *Earn achievements
+over time* on, a grind earns achievements at its own pace (*While grinding, one achievement every*, 12-24 minutes).
 
-**Every wait is a setting** (Show advanced, human-mode accounts): *After waking, wait at least … up to* (10-90
-minutes) for things people can see; *After signing in, behind-the-scenes things wait at least … up to* (5-60);
-*Behind-the-scenes things wait for its day too* (off); *On a break, go Away after at least … up to* (2-10);
-*Answer one trade offer at a time* (on).
+Every wait is a setting, under Show advanced on a human-mode account:
+
+| Setting | Default |
+|---|---|
+| *After waking, wait at least … up to* - before things people can see | 10-90 minutes |
+| *After signing in, behind-the-scenes things wait at least … up to* | 5-60 minutes |
+| *Behind-the-scenes things wait for its day too* | off |
+| *On a break, go Away after at least … up to* | 2-10 minutes |
+| *Answer one trade offer at a time* | on |
+| *Settle in for at least … And at most* - after signing in, before the first game | 3-20 minutes |
 
 ## Staying out of your way
 
-*For: accounts you also play on.*
+This matters for any account you also play on, human mode or not.
 
-- **Stand down when you play** (on). Start a game on the account yourself and nocat.farm stops playing on it.
-- **Wait before resuming** (5 minutes). How long after you stop before it carries on. A human-mode account waits a
-  random time, up to three times this.
-- **I sign into this one myself** (off). Never changes the online status, so your own Steam app keeps Friends & Chat.
-- **Clear Steam's notifications** (on) marks the notification tray read on every sign-in, and *Clear the new-items
-  badge* (on) clears the green counter after each drop. Turn these off if you also use the account and want to see
-  them.
+*Stand down when you play* (on) stops nocat.farm playing the moment you start a game on that account yourself.
+*Wait before resuming* (5 minutes) is how long after you stop before it carries on; a human-mode account waits a
+random time, up to three times that. *I sign into this one myself* (off) means it never changes the online status,
+so your own Steam app keeps Friends & Chat.
+
+*Clear Steam's notifications* (on) marks the notification tray read on every sign-in, and *Clear the new-items
+badge* (on) clears the green counter after each drop. If you use the account yourself and want to see those, turn
+them off.

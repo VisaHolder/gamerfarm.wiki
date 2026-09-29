@@ -1,48 +1,73 @@
 # Phone and notifications
 
+Opening the dashboard itself on your phone is covered in
+[Using the dashboard from another device](Dashboard#using-the-dashboard-from-another-device). This page is about
+the other ways to keep an eye on things.
+
 ## Discord and Telegram
 
-*For: notifications on your phone and control from anywhere.*
+Everything here is under **Settings → Global settings → Notifications**, and the dashboard has step-by-step guides
+for both. The Telegram and Discord parts also show on the Phone page.
 
-Set up under **Settings → Global settings → Notifications**. The dashboard has step-by-step guides for both.
+### Discord notifications
 
-In the log, lines from Telegram and Discord are marked `telegram` and `discord`. Their colours are under the
-same section with **Show advanced** ticked (*Telegram's colour in the log*, *Discord's colour in the log*), from the
-same palette as each account's *Colour in the log*.
+These use a webhook, which can only post. In Discord, go to Server Settings → Integrations → Webhooks → New Webhook
+→ Copy Webhook URL, paste it into **Discord webhook**, and save.
 
-**Discord notifications** (a webhook - it only posts):
+### Discord commands
 
-1. In Discord: Server Settings → Integrations → Webhooks → New Webhook → Copy Webhook URL.
-2. Paste it into **Discord webhook** and save.
-
-**Discord commands** (your own bot - optional, separate from the webhook):
+Commands need your own bot. It's optional and separate from the webhook.
 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and sign in.
 2. Press **New Application**, name it `nocat.farm`, tick the box and press **Create**.
 3. Open **Bot** on the left, press **Reset Token** and copy the token.
-4. Paste it into **Discord bot token** and press **Save**. A few seconds later the dashboard says the bot is online and
-   shows **Add the bot to your server**.
-5. Open that link and add the bot to a server you own (a new, empty one is fine).
-6. Press **Connect Discord**. It shows a one-time code (it works once, for 10 minutes). In Discord, type
-   `/connect` and the code - in the server, or in a private chat with the bot (click the bot in the member list and
-   send it a message). The bot answers "Connected."
+4. Paste it into **Discord bot token** and press **Save**. A few seconds later the dashboard says the bot is online
+   and shows **Add the bot to your server**.
+5. Open that link and add the bot to a server you own. A new, empty one is fine.
+6. Press **Connect Discord**. You get a one-time code that works once, for 10 minutes. In Discord, type `/connect`
+   and the code, either in the server or in a private chat with the bot (click the bot in the member list and send
+   it a message). The bot answers "Connected."
 
-From then on only your Discord account is obeyed; anyone else gets a private "not allowed". In a server the answers
-are only shown to you (they can hold Steam Guard codes). To connect a different Discord account, press
-**Connect Discord** again, or clear *Discord owner* (Show advanced). *Take commands from Discord* (on) switches the bot
-off without removing the token.
+From then on only your Discord account is obeyed. Anyone else gets a private "not allowed". In a server, the
+answers are only shown to you, since they can hold Steam Guard codes. To connect a different Discord account, press
+**Connect Discord** again or clear *Discord owner* (Show advanced). *Take commands from Discord* (on) switches the
+bot off without removing the token.
 
-**Telegram** (notifications and commands):
+Pick commands from Discord's `/` menu:
+
+| Command | What it does |
+|---|---|
+| `/status` | A summary of every account, the last 24 hours, and the version |
+| `/dashboard` | The dashboard's links: this PC, the same wifi, and from anywhere |
+| `/dashboard anywhere on` (or `/anywhere on`) | Opens the dashboard from anywhere (your router forwards the port) and answers with the link. `/dashboard anywhere off` closes it; `/anywhere` on its own says whether it's on |
+| `/cards`, `/human`, `/offers`, `/confirmations`, `/2fa`, `/stats`, `/update` | The everyday ones. Each has an optional `args` box for what goes after it: `/human args: week`, `/offers args: kylro`, `/update args: accept`. |
+| `/nocat command: ...` | Any console command, like `/nocat command: pause kylro 30` or `/nocat command: trade accept myaccount 4` |
+| `/help` | The command list |
+| `/connect code: ...` | Connects your Discord account (see above) |
+
+`remove` and `exit` need `confirm` on the end, as on Telegram: `/nocat command: remove farm1 confirm`.
+
+### Telegram
+
+A Telegram bot does notifications and commands in one.
 
 1. In Telegram, message **@BotFather**, send `/newbot`, and copy the token it gives you.
 2. Paste it into **Telegram bot token** and press **Save**.
-3. Press **Connect Telegram**. It opens your bot with a private link - press **Start** there. The dashboard then says
-   "Telegram is connected."
+3. Press **Connect Telegram**. It opens your bot with a private link; press **Start** there. The dashboard then
+   says "Telegram is connected."
 
-Only your own connected chat is listened to. Type `notify test` (or press *Send a test message*) to check both.
-`notify` shows what's set up and what gets sent.
+Only your own connected chat is listened to. With *Take commands from Telegram* on (the default), `/status` sends a
+summary of every account, the last 24 hours and the version, and `/help` sends the command list. Any other command
+works with a `/` in front: `/cards`, `/offers`, `/trade accept myaccount 4`, `/2fa myaccount`, `/dashboard`.
+`/console` switches to console mode, where you type commands without the `/`; send `/console` again to leave it.
+`/remove <account>` and `/exit` need `confirm` on the end (`/remove farm1 confirm`, `/exit confirm`), because
+nocat.farm can't be started again from Telegram.
 
-**What gets sent** - ten switches (Show advanced):
+### What gets sent
+
+`notify test` (or *Send a test message*) checks both. `notify` shows what's set up, whether the Discord bot is
+online and under which name, which Discord account it's connected to, and what gets sent. That last part is ten
+switches, under Show advanced:
 
 | Switch | Default |
 |---|---|
@@ -57,62 +82,48 @@ Only your own connected chat is listened to. Type `notify test` (or press *Send 
 | Send achievements | off |
 | Send rep4rep comments | off |
 
-**Telegram commands** (*Take commands from Telegram*, on):
+In the log, lines from Telegram and Discord are tagged `telegram` and `discord`. You can change their colours under
+Logging with Show advanced ticked (*Telegram's colour in the log*, *Discord's colour in the log*), from the same
+palette as each account's *Colour in the log*.
 
-- `/status` - a summary of every account, the last 24 hours, and the version
-- `/help` - the command list
-- `/console` - console mode: type commands without the `/`. Send `/console` again to leave.
-- Any other command with `/` in front, like `/cards`, `/offers`, `/trade accept myaccount 4`, `/2fa myaccount`.
-- `/remove <account>` and `/exit` need `confirm` on the end - `/remove farm1 confirm`, `/exit confirm` - because
-  nocat.farm can't be started again from Telegram.
+### Pop-ups and the Discord profile card
 
-**Discord commands** (*Take commands from Discord*, on) - pick them from the `/` menu:
+**Pop-ups on Windows.** *Show pop-ups* turns them on or off. There are four kinds, each with its own switch under
+Show advanced: *Pop up when you earn* (cards, credited comments), *Pop up for comments* (on your profiles), *Pop up
+for problems* (Steam Guard needed, failed sign-ins, comment bans, bans) and *Pop up for trade offers*.
 
-- `/status` - a summary of every account, the last 24 hours, and the version
-- `/dashboard` - the dashboard's links (this PC, same wifi, from anywhere)
-- `/cards`, `/human`, `/offers`, `/confirmations`, `/2fa`, `/stats`, `/update` - the everyday ones. Each has an
-  optional `args` box for what goes after it: `/human args: week`, `/offers args: kylro`, `/update args: accept`.
-- `/nocat command: ...` - any console command, like `/nocat command: pause kylro 30` or
-  `/nocat command: trade accept myaccount 4`
-- `/help` - the command list
-- `/connect code: ...` - connect your Discord account (see above)
-- `remove` and `exit` need `confirm` on the end, as on Telegram: `/nocat command: remove farm1 confirm`.
+**Discord profile card** (*Global settings → Discord profile*, off). While nocat.farm is open, your Discord profile
+shows *Playing nocat.farm*, with what it's doing and the hours played this past week. It needs the Discord app open on the same PC,
+with Discord's Activity Privacy letting it share what you play. Nothing goes over the internet for this. The options
+are under Show advanced:
 
-`notify` says whether the bot is online, under which name, and which Discord account it's connected to.
-
-**Pop-ups on Windows.** *Show pop-ups* turns them on or off. Four kinds, each with its own switch (Show advanced):
-*Pop up when you earn* (cards, credited comments), *Pop up for comments* (on your profiles), *Pop up for problems*
-(Steam Guard needed, failed sign-ins, comment bans, bans) and *Pop up for trade offers*.
-
-**Discord profile card** (*Global settings → Discord profile*, **off**). While nocat.farm is open, your Discord profile
-shows *Playing nocat.farm*, with what it's doing and today's cards. It needs the Discord app open on the same PC,
-and Discord's Activity Privacy letting it share what you play. Nothing goes over the internet for this. Options
-(Show advanced):
-
-- *Accounts it shows* - empty means every account not in human mode; `all`, or names separated by commas
-- *Featured account* - whose Steam avatar sits on the logo
-- *Show account names*, *Show accounts online*, *Show an account's avatar*, *Show how long it's been running* (all on)
-- *Button 1* and *Button 2* - `github` (a Get nocat.farm button), an account name (a link to its Steam profile),
-  `Label | https://link`, or empty. Discord doesn't show your own buttons to you; other people see them.
+- *Accounts it shows*: empty means every account not in human mode; `all`, or names separated by commas
+- *Featured account*: whose Steam avatar sits on the logo
+- *Show account names*, *Show accounts online*, *Show an account's avatar* and *Show how long it's been running*,
+  all on
+- *Second line*: with account names off, the card counts cards today, hours past week (the default) or hours past
+  month, added up over the accounts it shows
+- Discord allows two pictures and two buttons on a card, no more. The big picture is the logo, the small one the
+  featured account's avatar
+- *Button 1* and *Button 2*: `github` (a Get nocat.farm button), an account name (a link to its Steam profile),
+  `Label | https://link`, or empty. Discord doesn't show you your own buttons, but other people see them.
 
 ## Daily summary
 
-*For: a once-a-day look at what every account did.*
-
-*Daily summary in the log* (on) writes a summary at 09:30 (*Summary time · hour* and *· minute*): per account, hours
-banked, cards and rep4rep comments in the last 24 hours, plus a running total and a line for all accounts together.
-If the PC was off at that time, it's written on the next start. With *Send the daily summary* on, it goes to
-Discord/Telegram too. `stats` shows the same 24-hour figures any time, then cards and comments by hour.
+*Daily summary in the log* (on) writes a summary at 09:30 (*Summary time · hour* and *· minute*). For each account
+it gives hours banked, cards and rep4rep comments in the last 24 hours, with a running total and a line for all
+accounts together. If the PC was off at that time, it's written on the next start. With *Send the daily summary* on,
+it goes to Discord and Telegram too. `stats` shows the same 24-hour figures any time, followed by cards and comments
+by hour.
 
 ## Steam groups
 
-*For: getting all your accounts into a group - or keeping them out.*
+Every account joins the groups in **Groups every account joins** (*Global settings → All accounts*). It starts with
+the nocat.farm group. Paste group links or short names separated by commas, or clear the box to stop joining it.
 
-- **Groups every account joins** (*Global settings → All accounts*). It starts with the nocat.farm group. Paste group
-  links or short names, separated by commas. **Clear the box to stop joining it.**
-- **Join the shared groups** (per account, Show advanced, on). Turn it off to keep one account out.
-- **Also join these groups** (per account) - groups only that account joins.
-- **Accept group invites** (off) - join groups the account is invited to.
+Per account there's *Join the shared groups* (Show advanced, on), which you can turn off to keep one account out;
+*Also join these groups*, for groups only that account joins; and *Accept group invites* (off), which joins groups
+the account is invited to.
 
-Each account joins at its own random time, minutes apart. Only open groups work; ones that need approval or an
+Each account joins at its own random time, minutes apart. Only open groups work. Ones that need approval or an
 invite are skipped, and the log says why. `joingroup <account|all> <link>` joins one now.
