@@ -29,7 +29,7 @@ Nothing past Start here is required reading. Open whichever page you need.
 
 ## Going further
 
-- [Linux and Docker](Linux-Docker-and-VPS), including a rented server (VPS) that runs it around the clock
+- [Linux, Mac and Docker](Linux-Docker-and-VPS), including a rented server (VPS) that runs it around the clock
 - [Plugins](Plugins), for adding your own commands and features in C# - the full how-to is
   [PLUGINS.md](https://github.com/VisaHolder/nocatfarm/blob/main/PLUGINS.md)
 - [Safety and FAQ](Safety-and-FAQ) - what happens to your data, Steam's rules, common questions, and building

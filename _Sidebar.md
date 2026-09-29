@@ -11,7 +11,7 @@
 - [rep4rep](rep4rep)
 - [Settings and commands](Settings)
 - [Every command](Commands)
-- [Linux and Docker](Linux-Docker-and-VPS)
+- [Linux, Mac and Docker](Linux-Docker-and-VPS)
 - [Plugins](Plugins)
 - [Safety and FAQ](Safety-and-FAQ)
 
