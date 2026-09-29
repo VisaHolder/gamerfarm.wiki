@@ -112,7 +112,7 @@ are under Show advanced:
 
 *Daily summary in the log* (on) writes a summary at 09:30 (*Summary time · hour* and *· minute*). For each account
 it gives hours banked, cards and rep4rep comments in the last 24 hours, with a running total and a line for all
-accounts together. If the PC was off at that time, it's written on the next start. With *Send the daily summary* on,
+accounts together. Hours count every running game, the way Steam counts them: 8 games for 24 hours is 192 hours. If the PC was off at that time, it's written on the next start. With *Send the daily summary* on,
 it goes to Discord and Telegram too. `stats` shows the same 24-hour figures any time, followed by cards and comments
 by hour.
 
