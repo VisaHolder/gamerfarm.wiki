@@ -8,6 +8,7 @@
 - [Trades](Trades)
 - [Achievements and the hunter](Achievements)
 - [Phone and notifications](Phone-and-Notifications)
+- [Add-ons](Add-ons)
 - [rep4rep](rep4rep)
 - [Settings and commands](Settings)
 - [Every command](Commands)
