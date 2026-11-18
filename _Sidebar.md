@@ -16,4 +16,4 @@
 - [Plugins](Plugins)
 - [Safety and FAQ](Safety-and-FAQ)
 
-[Download](https://github.com/VisaHolder/nocatfarm/releases/latest) · [nocat.lol/nocatfarm](https://nocat.lol/nocatfarm)
+[Download](https://github.com/VisaHolder/nocatfarm/releases/latest) · [nocat.lol/farm](https://nocat.lol/farm)
