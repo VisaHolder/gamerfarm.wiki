@@ -1,11 +1,11 @@
-# nocat.farm wiki
+# gamer.farm wiki
 
-nocat.farm runs your Steam accounts in the background. It farms their trading cards, idles games for playtime, and
+gamer.farm runs your Steam accounts in the background. It farms their trading cards, idles games for playtime, and
 can make an account play like a real person. It runs on your own PC, with no sign-up and no server.
 
 If you've just downloaded it, read [Start here](Start-Here) first. It goes from installing to a running account,
 then covers the few settings most people change and what to do when something looks wrong. The
-[front page](https://github.com/VisaHolder/nocatfarm/blob/main/README.md) is the one-minute version.
+[front page](https://github.com/VisaHolder/gamerfarm/blob/main/README.md) is the one-minute version.
 
 ## Using it
 
@@ -34,6 +34,6 @@ Nothing past Start here is required reading. Open whichever page you need.
 
 - [Linux, Mac and Docker](Linux-Docker-and-VPS), including a rented server (VPS) that runs it around the clock
 - [Plugins](Plugins), for adding your own commands and features in C#. The full how-to is
-  [PLUGINS.md](https://github.com/VisaHolder/nocatfarm/blob/main/PLUGINS.md)
+  [PLUGINS.md](https://github.com/VisaHolder/gamerfarm/blob/main/PLUGINS.md)
 - [Safety and FAQ](Safety-and-FAQ): what happens to your data, Steam's rules, common questions, and building
   from source

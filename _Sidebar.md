@@ -1,4 +1,4 @@
-**[nocat.farm](Home)**
+**[gamer.farm](Home)**
 
 - [Start here](Start-Here)
 - [The dashboard and the app window](Dashboard)
@@ -16,4 +16,4 @@
 - [Plugins](Plugins)
 - [Safety and FAQ](Safety-and-FAQ)
 
-[Download](https://github.com/VisaHolder/nocatfarm/releases/latest) · [nocat.lol/farm](https://nocat.lol/farm)
+[Download](https://github.com/VisaHolder/gamerfarm/releases/latest) · [gamer.mom](https://gamer.mom)
