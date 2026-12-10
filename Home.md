@@ -22,7 +22,7 @@ Nothing past Start here is required reading. Open whichever page you need.
 - [Trades](Trades): trade offers, sending items, the Authenticator page, ban watch, scam watch, account health,
   inventory value and history charts
 - [Achievements and the hunter](Achievements)
-- [Phone and notifications](Phone-and-Notifications): the phone app, Discord and Telegram, pop-ups, the Discord profile card,
+- [Phone and notifications](Phone-and-Notifications): the phone app, Discord and Telegram, pop-ups,
   the daily summary, the weekly report, stuck accounts and Steam groups
 - [Add-ons](Add-ons): reap's official add-ons, installed from the dashboard - and the [rep4rep](rep4rep) add-on,
   only if you use rep4rep.com

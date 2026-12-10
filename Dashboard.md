@@ -19,6 +19,17 @@ An installed add-on can have a tab of its own, right after **Plugins** - the [re
 authenticator is in gamer.farm, and is covered on [the Authenticator page](Trades#the-authenticator-page). **Phone** has everything for opening the dashboard on your
 phone (see [below](#using-the-dashboard-from-another-device)).
 
+**Market** shows an account's own listings on the Steam market: pick the account, and each listing has what a buyer
+pays, what you get after Steam's fees, and how it stands (*waiting for your phone*, *can change at 19:23*). **Change
+price** opens a small box: type the new price - what a buyer pays - and it shows what you'd get and whether it needs a
+confirmation before anything changes. A higher price changes right away. A lower one needs a confirmation: the
+account's authenticator confirms it when it's in gamer.farm, otherwise you confirm it in the Steam app, and until then
+the old price stays. The listing is never taken down. Steam lets a listing's price change only every so often, and
+never while a new price waits - the button is greyed out and says why. **Undo** drops a new price that's still
+waiting. It's the [`market price`](Commands) command as a page, with the same checks, and like it works **only in
+the dashboard opened on the PC gamer.farm runs on** - not from a phone, the internet or farm.gamer.mom. The list is
+read from Steam when you open the tab, pick an account or press Refresh, never by itself.
+
 **Log** is live, with search, level chips (Debug is hidden by default), an account filter, Follow and Copy. Lines in a
 row of the same kind from one account are one row that updates in place: items into gems ("turned 14 items into 1,080
 gems"), an account's status every few minutes ("×6 playing Counter-Strike 2 · 8m left · 2h10m today") and an update's
@@ -225,7 +236,7 @@ for an hour. On this PC itself the lockout is only a minute, since whoever is at
 anyway. A reverse proxy on the same PC, like Caddy for HTTPS, makes every visitor look like this PC, so there
 gamer.farm goes by the address the proxy passes on, and each visitor gets the full hour. A proxy somewhere else (Caddy
 in front of Docker comes in from Docker's own network) is only believed once its address is in *Trust forwarded
-addresses from* (`WebTrustedProxies`, or `NOCATFARM_TRUSTED_PROXIES`). `dashboard unlock` lifts every lockout at once. Without
+addresses from* (`WebTrustedProxies`, or `GAMERFARM_TRUSTED_PROXIES`). `dashboard unlock` lifts every lockout at once. Without
 a password the dashboard refuses everything that isn't this PC, even when it's open to the network. A banner warns
 you if the password is short enough to guess.
 
@@ -272,6 +283,16 @@ set WebHost 0.0.0.0
 then restarting. `dashboard` in the console, and `/dashboard` on Telegram and Discord, give the same links as the
 Phone page and say what's still missing.
 
+**A sign-in link.** `dashboard link` (in the console, or `/dashboard link` on Telegram and Discord) gives a link that
+opens the dashboard without typing the password. It works once, for 60 seconds. The browser that opens it is signed in
+just as if it had typed the password: it shows on the Phone page, and **Sign every device out** signs it out too. A link
+that was already used or has run out shows the normal sign-in page, and counts as a wrong password towards the lockout.
+From outside your home it follows the same rules as the password: with *Open from anywhere* off, paused or switched off,
+it doesn't open; with the Telegram code on, it still asks for the code. The log never shows the link. A program that's
+already signed in (with a session token from `POST /api/login`, sent as `Authorization: Bearer <token>`) can ask for
+one with `POST /api/signin-link`. The answer is `{"code":"...","path":"/?signin=...","expiresIn":60}`: open the
+dashboard's address plus `path` in the browser. Pages paired at farm.gamer.mom can't ask for one.
+
 To turn the dashboard off completely, `set WebEnabled false` and restart. Everything keeps working from the console.
 
 ## farm.gamer.mom
@@ -317,6 +338,7 @@ couldn't take your items or your account:
 - **Items leaving:** trades (accept, decline, cancel), sending items, confirmations, card swaps on, selling or relisting
   now, matching cards between your accounts, and where items are sent or who may trade with you
 - **The money limits:** how much may be spent a day or a week, price ceilings, what's always kept
+- **Market prices:** the Market tab isn't there - a listing's price changes only in the app's own dashboard on this PC
 - **The sign-in:** adding or removing an account, the Steam login and password, Steam Guard codes (never even shown),
   QR sign-in, authenticator secrets, answering a sign-in question, Open in Steam, product keys waiting
 - **Running code:** installing updates, how and when updates install by themselves, add-ons and plugins, restoring a
@@ -324,8 +346,8 @@ couldn't take your items or your account:
 - **Importing** from another idler: it adds accounts and brings who may trade with them and command them
 - **Scam watch:** "It was me", switching scam watch or its warnings off, looking less often, and trusted devices.
   Switching them on works
-- **Words other people see:** the auto-reply, the custom game name, the profile name, and the Discord profile's line
-  and buttons. Emptying them, and their on/off switches, work
+- **Words other people see:** the auto-reply, the custom game name and the profile name. Emptying them, and their
+  on/off switches, work
 - **Shutting gamer.farm down** (`exit`), and redeeming keys from a file (typed keys work)
 - **The back doors:** the Telegram and Discord bot tokens and owners, who may command the accounts, the dashboard's
   address, port, *Open from anywhere*, trusted proxies, the firewall, and setting a first dashboard password or removing it (set from a hacked page, a first
